@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aaeesha Parker – AI Data Engineer &amp; Business Analyst">
+  <title>Aaeesha Parker – AI Data Engineer &amp; Business Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & base ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #f6f8fb;
+      color: #14213d;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Tokens ─────────────────────────────────────────────── */
+    :root {
+      --navy:    #0c1c3f;
+      --violet:  #6d54e3;
+      --violet-d:#5a40d6;
+      --green:   #74d65f;
+      --green-d: #57c93f;
+      --ink:     #14213d;
+      --body:    #5a6479;
+      --muted:   #7b8395;
+      --line:    #e4e7ee;
+      --bg:      #f6f8fb;
+      --card:    #ffffff;
+      --ease:    cubic-bezier(.2,.7,.3,1);
+    }
+
+    /* ── Layout helpers ─────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+    .section    { padding: 56px 0; }
+    .section-sm { padding: 40px 0; }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246,248,251,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .nav-logo svg { flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color .18s;
+    }
+    .nav-links a:hover { color: var(--violet); }
+    .nav-cta {
+      background: var(--navy);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      transition: background .18s !important;
+    }
+    .nav-cta:hover { background: var(--violet) !important; }
+    .nav-icon-link {
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+      transition: color .18s;
+    }
+    .nav-icon-link:hover { color: var(--violet); }
+    .nav-linkedin {
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+      transition: color .18s;
+    }
+    .nav-linkedin:hover { color: var(--violet); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a2f6e 100%);
+      padding: 36px 0 32px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(109,84,227,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text { flex: 1; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--green);
+    }
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.68);
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .18s var(--ease), box-shadow .18s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--violet);
+      color: #fff;
+      box-shadow: 0 8px 24px -8px rgba(109,84,227,0.6);
+    }
+    .btn-primary:hover { background: var(--violet-d); box-shadow: 0 12px 32px -8px rgba(109,84,227,0.7); }
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(255,255,255,0.28);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    /* hero photo */
+    .hero-photo {
+      width: 260px;
+      height: 300px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo .ph {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.3);
+      font-size: 13px;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-photo .ph svg { width: 36px; height: 36px; }
+
+    /* hero bars motif */
+    .hero-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 48px;
+    }
+    .hbar { height: 6px; border-radius: 3px; }
+
+    /* ── ABOUT ──────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 14px;
+    }
+    .about-grid h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.022em;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .about-grid p {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--body);
+      margin-bottom: 16px;
+    }
+    .about-grid p:last-child { margin-bottom: 0; }
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .acard {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 22px 20px;
+      box-shadow: 0 2px 12px rgba(20,33,61,0.07);
+      border-top: 3px solid var(--line);
+    }
+    .acard.green  { border-top-color: var(--green); }
+    .acard.violet { border-top-color: var(--violet); }
+    .acard.navy   { border-top-color: var(--navy); }
+    .acard.grey   { border-top-color: #b9bec7; }
+    .acard-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      display: grid; place-items: center;
+      margin-bottom: 12px; color: #fff;
+    }
+    .acard-icon svg { width: 20px; height: 20px; }
+    .acard-icon.green  { background: var(--green); }
+    .acard-icon.violet { background: var(--violet); }
+    .acard-icon.navy   { background: var(--navy); }
+    .acard-icon.grey   { background: #b9bec7; }
+    .acard-emoji {
+      font-size: 28px;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+    .about-sub-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .fun-facts-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fun-facts-row {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fun-facts-row .fun-fact-chip {
+      flex: 0 0 calc(50% - 4px);
+    }
+    .fun-fact-chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 12px;
+      color: var(--body);
+      white-space: nowrap;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+    .acard h4 { font-size: 15.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .acard p  { font-size: 14.5px; color: var(--body); line-height: 1.5; }
+
+    /* ── ABOUT ──────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    .about-h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.022em;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .about-body p { font-size: 16.5px; line-height: 1.7; color: var(--body); margin-bottom: 14px; }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    /* ── CERT CARDS ─────────────────────────────────────────── */
+    .cert-section { }
+    .cert-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 20px;
+    }
+    .cert-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .cert-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 12px rgba(20,33,61,0.07);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .cert-card.cv { border-top-color: var(--violet); }
+    .cert-card.cg { border-top-color: var(--green); }
+    .cert-card.cn { border-top-color: var(--navy); }
+    .cert-institute {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .cert-pursuing {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e07b00;
+      background: rgba(224,123,0,0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .cert-view-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 14px;
+      align-self: flex-start;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--violet);
+      opacity: 0.7;
+      transition: opacity .18s, gap .18s;
+    }
+    .cert-view-link:hover { opacity: 1; gap: 8px; }
+    a.cert-view-link[href="#"] {
+      color: #b0b5c0;
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: default;
+    }
+    .cert-view-link svg { width: 12px; height: 12px; }
+    .cert-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .cert-card p {
+      font-size: 13px;
+      color: var(--body);
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* ── CERT GROUP (outer wrapper card) ───────────────────── */
+    .cert-group {
+      background: var(--card);
+      border: 1.5px solid var(--violet);
+      border-radius: 12px;
+      padding: 22px 24px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(109,84,227,0.08);
+    }
+    .cert-group-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cert-group-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--violet); flex-shrink: 0;
+    }
+    .cert-group-header h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+    .cert-group-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--violet);
+      background: rgba(109,84,227,0.08);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+    .cert-group-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .cert-group-inner .cert-card {
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+    .cert-cards-grid { margin-top: 0; }
+
+    /* ── SKILLS ─────────────────────────────────────────────── */
+    .skills-section { background: #f0f2f7; }
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .section-title.light { color: var(--navy); }
+    .section-sub {
+      font-size: 16px;
+      color: var(--body);
+      margin-bottom: 20px;
+    }
+    .section-sub.light { color: var(--body); }
+
+    .skills-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .skills-legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--body);
+    }
+    .skills-rows { display: flex; flex-direction: column; gap: 0; }
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .skill-row:last-child { border-bottom: none; }
+    .skill-row-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 170px;
+      flex-shrink: 0;
+    }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 11px;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background .18s, border-color .18s, box-shadow .18s;
+    }
+    .skill-chip:hover { background: #fff; border-color: var(--violet); box-shadow: 0 2px 8px rgba(109,84,227,0.12); }
+    .skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-green  { background: var(--green); }
+    .dot-violet { background: var(--violet); }
+    .dot-grey   { background: #7f8db5; }
+    .dot-orange { background: #e07b00; }
+
+    /* ── PROJECTS ───────────────────────────────────────────── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .proj-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 30px 28px;
+      box-shadow: 0 4px 20px rgba(20,33,61,0.08);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s var(--ease), box-shadow .2s;
+    }
+    .proj-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(20,33,61,0.13);
+    }
+    .proj-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .badge-violet { background: rgba(109,84,227,0.1); color: var(--violet); }
+    .badge-navy   { background: rgba(12,28,63,0.08);  color: var(--navy); }
+    .badge-green  { background: rgba(116,214,95,0.15); color: #3a8c27; }
+    .proj-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .proj-card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--body);
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--violet);
+      background: rgba(109,84,227,0.08);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--violet);
+      margin-top: auto;
+      transition: gap .18s var(--ease);
+    }
+    .proj-link:hover { gap: 10px; }
+    .proj-link svg { width: 14px; height: 14px; }
+
+    /* ── CONTACT ────────────────────────────────────────────── */
+    .contact-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a2f6e 100%);
+    }
+    .contact-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-inner h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .contact-inner p {
+      font-size: 16.5px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+    .contact-cards {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .ccard {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      transition: background .18s;
+      flex: 1;
+    }
+    .ccard:hover { background: rgba(255,255,255,0.11); }
+    .ccard-k { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7f8db5; white-space: nowrap; }
+    .ccard-v { font-size: 14px; font-weight: 500; color: #fff; white-space: nowrap; }
+    a.ccard-v:hover { color: var(--green); }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #080f22;
+      padding: 28px;
+      text-align: center;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.3);
+    }
+    footer span { color: rgba(255,255,255,0.5); }
+
+    /* ── Divider label ──────────────────────────────────────── */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 10px;
+    }
+    .section-label.light { color: var(--violet); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 800px) {
+      .hero-inner    { flex-direction: column-reverse; gap: 40px; }
+      .hero-photo    { width: 240px; height: 290px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .cert-cards-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links li:not(:last-child) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .about-cards   { grid-template-columns: 1fr; }
+      .hero-photo    { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg width="32" height="22" viewBox="0 0 62 44" fill="#0c1c3f">
+          <path d="M8,24 L31,6 L54,24 L39,24 L31,18 L23,24 Z M8,37 L31,19 L54,37 L39,37 L31,31 L23,37 Z"/>
+        </svg>
+        Aaeesha Parker
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li style="width:1px;height:18px;background:var(--line);margin:0 4px;"></li>
+        <li>
+          <a href="mailto:aaeeshaparker24@gmail.com" class="nav-icon-link" title="aaeeshaparker24@gmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+919356121119" class="nav-icon-link" title="+91 93561 21119">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/aaeesha-parker-216149288" target="_blank" rel="noopener" class="nav-linkedin" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">AI Data Engineer · Business Analyst · Data Storyteller</div>
+        <h1>Hi, I'm<br><span>Aaeesha Parker</span></h1>
+        <p class="hero-sub">
+          BBA in Business Analytics graduate with certifications in AI Engineering, Python, Machine Learning, Microsoft Power BI, Tableau, and Google Agile Project Management.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View my work
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <!--
+          Add your photo: create a photos/ folder, put aaeesha.jpg inside,
+          then replace the .ph div below with:
+          <img src="photos/aaeesha.jpg" alt="Aaeesha Parker">
+        -->
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Add your photo<br>here</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+
+      <!-- About text + cards grid -->
+      <div class="about-grid">
+        <div>
+          <p class="about-label">About Me</p>
+          <div class="about-body">
+            <p>
+              I'm a <strong>BBA in Business Analytics</strong> graduate with a Masters in AI Engineering from Simplilearn, certified by <strong>Microsoft</strong> as a <strong>Power BI Data Analyst</strong> and by <strong>Tableau</strong> as a <strong>Desktop Specialist</strong>.
+            </p>
+            <p>
+              I've built machine learning models, designed interactive Tableau and Power BI dashboards, and applied Python across the full data science pipeline — from wrangling and visualisation to NLP and predictive modelling.
+            </p>
+          </div>
+        </div>
+        <div>
+          <p class="section-label">Education</p>
+          <div class="about-cards">
+            <div class="acard green">
+              <div class="acard-emoji">🎓</div>
+              <h4>BBA — Business Analytics</h4>
+              <p>MIT World Peace University, Pune · July 2023 – May 2026</p>
+            </div>
+            <div class="acard violet">
+              <div class="acard-emoji">🤖</div>
+              <h4>Masters — AI Engineering</h4>
+              <p>Simplilearn<br>August 2025 – June 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications subsection -->
+      <div class="cert-section">
+        <p class="cert-section-label">Certifications</p>
+
+        <!-- Masters AI Engineering — outer group card -->
+        <div class="cert-group">
+          <div class="cert-group-header">
+            <span class="cert-group-dot"></span>
+            <h4>Masters — AI Engineering</h4>
+            <a href="https://success.simplilearn.com/31bb479d-802d-4030-957f-a70b487272b0" class="cert-view-link" target="_blank" rel="noopener" style="margin-top:0;margin-left:auto;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              View Certificate
+            </a>
+          </div>
+          <div class="cert-group-inner">
+            <div class="cert-card cn">
+              <h4>Python for Data Science</h4>
+              <span class="cert-institute">Simplilearn</span>
+              <p>Python programming, Pandas, NumPy, data types, loops, functions, Jupyter Notebooks</p>
+              <a href="Python 101 IBM.pdf" class="cert-view-link" target="_blank" rel="noopener" title="View Certificate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                View Certificate
+              </a>
+            </div>
+            <div class="cert-card cg">
+              <h4>Machine Learning with Python</h4>
+              <span class="cert-institute">Simplilearn</span>
+              <p>Supervised &amp; unsupervised learning, regression, classification, K-Means, Decision Trees, Random Forests, SVM, Naive Bayes, Boosting &amp; Bagging, time series, deep learning</p>
+              <a href="#" class="cert-view-link" target="_blank" rel="noopener" title="View Certificate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                View Certificate
+              </a>
+            </div>
+            <div class="cert-card cn">
+              <h4>Applied Data Science with Python</h4>
+              <span class="cert-institute">Simplilearn</span>
+              <p>Data wrangling, Data visualisation, web scraping, NumPy, SciPy, Scikit-Learn, NLP, hypothesis testing, mathematical computing</p>
+              <a href="Applied Data Science and Python.pdf" class="cert-view-link" target="_blank" rel="noopener" title="View Certificate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                View Certificate
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Remaining individual certs -->
+        <div class="cert-cards-grid">
+
+          <div class="cert-card cv">
+            <h4>Microsoft Power BI Data Analyst</h4>
+            <span class="cert-institute">Microsoft</span>
+            <p>Data modelling, DAX calculations, Power Query, interactive dashboards, business reporting, KPI tracking</p>
+            <span class="cert-pursuing">⏳ Pursuing — Completion by 15th June</span>
+          </div>
+
+          <div class="cert-card cg">
+            <h4>Tableau Desktop Specialist</h4>
+            <span class="cert-institute">Tableau</span>
+            <p>Data integration, Data blending, calculated fields, interactive dashboards, outlier analysis, exploratory data analysis</p>
+            <a href="Tableau.pdf" class="cert-view-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>View Certificate</a>
+          </div>
+
+          <div class="cert-card cn">
+            <h4>Data Visualisation with Excel</h4>
+            <span class="cert-institute">IBM</span>
+            <p>Excel dashboards, pivot tables, charts, KPI reporting, Data storytelling</p>
+            <a href="#" class="cert-view-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>View Certificate</a>
+          </div>
+
+          <div class="cert-card cv">
+            <h4>Google Analytics</h4>
+            <span class="cert-institute">Google Skillshop</span>
+            <p>Web analytics, audience segmentation, campaign tracking, conversion analysis, performance reporting</p>
+            <a href="#" class="cert-view-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>View Certificate</a>
+          </div>
+
+          <div class="cert-card cg">
+            <h4>Google Agile Project Management</h4>
+            <span class="cert-institute">Google</span>
+            <p>Agile methodology, Scrum, sprint planning, stakeholder management, project lifecycle</p>
+            <span class="cert-pursuing">⏳ Pursuing — Completion by 15th June</span>
+          </div>
+
+          <div class="cert-card cn">
+            <h4>Data Engineering Foundations</h4>
+            <span class="cert-institute">Coursera</span>
+            <p>Data pipelines, ETL processes, data architecture, cloud storage, SQL, data modelling, and engineering best practices</p>
+            <span class="cert-pursuing">⏳ Pursuing — Completion by 15th July</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ SKILLS -->
+  <section class="skills-section" style="padding:32px 0;" id="skills">
+    <div class="container">
+      <div class="skills-header-row">
+        <p class="section-label light" style="margin-bottom:0;">Core Competencies</p>
+        <div class="skills-legend">
+          <span class="legend-item"><span class="skill-dot dot-green"></span>Certified</span>
+          <span class="legend-item"><span class="skill-dot dot-violet"></span>ML &amp; AI</span>
+          <span class="legend-item"><span class="skill-dot dot-orange"></span>Pursuing</span>
+          <span class="legend-item"><span class="skill-dot dot-grey"></span>Professional</span>
+        </div>
+      </div>
+      <h2 class="section-title light">What I work with</h2>
+      <p class="section-sub light">Tools and techniques I use as an AI Data Engineer &amp; Business Analyst.</p>
+      <div class="skills-rows">
+
+        <div class="skill-row">
+          <span class="skill-row-label">Data Visualisation</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Tableau Desktop</div>
+            <div class="skill-chip"><span class="skill-dot dot-orange"></span>Power BI &amp; DAX</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>MS Excel &amp; PivotTables</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Google Analytics (GA4)</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">Programming &amp; Data</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Python</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Pandas</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>NumPy &amp; SciPy</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Data Wrangling</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">Machine Learning</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>Scikit-Learn</div>
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>Regression &amp; Classification</div>
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>K-Means Clustering</div>
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>Random Forests &amp; SVM</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">Advanced ML &amp; AI</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>Time Series Modelling</div>
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>NLP</div>
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>Deep Learning</div>
+            <div class="skill-chip"><span class="skill-dot dot-violet"></span>Hypothesis Testing</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">Generative AI</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Prompt Engineering</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>LLMs &amp; Foundation Models</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>AI-Assisted Analytics</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Generative AI Applications</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">AI Tools</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>ChatGPT</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Claude — code, co-work, design</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Microsoft Copilot</div>
+            <div class="skill-chip"><span class="skill-dot dot-green"></span>Gemini</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">Data Engineering</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-orange"></span>Data Pipelines</div>
+            <div class="skill-chip"><span class="skill-dot dot-orange"></span>ETL Processes</div>
+            <div class="skill-chip"><span class="skill-dot dot-orange"></span>Data Architecture</div>
+            <div class="skill-chip"><span class="skill-dot dot-orange"></span>Cloud Storage &amp; SQL</div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-row-label">Professional</span>
+          <div class="skill-chips">
+            <div class="skill-chip"><span class="skill-dot dot-orange"></span>Agile Project Management</div>
+            <div class="skill-chip"><span class="skill-dot dot-grey"></span>Data Storytelling</div>
+            <div class="skill-chip"><span class="skill-dot dot-grey"></span>Research &amp; Reporting</div>
+            <div class="skill-chip"><span class="skill-dot dot-grey"></span>Critical Thinking</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <p class="section-label">Projects</p>
+      <h2 class="section-title">Selected work</h2>
+      <p class="section-sub">Projects I've built.</p>
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <span class="proj-badge badge-violet">Simplilearn · 2025</span>
+          <h3>AI &amp; Student Assessment</h3>
+          <p>Research and ML models on how AI tools reshape student assessment, built on survey data I designed and collected myself.</p>
+          <div class="proj-tags">
+            <span class="tag">Python</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">Research</span>
+          </div>
+          <a href="#" class="proj-link">
+            View project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <div class="proj-card">
+          <span class="proj-badge badge-violet">Simplilearn · 2025</span>
+          <h3>Sales Performance Dashboard</h3>
+          <p>Interactive Tableau dashboard breaking revenue down by region, category and time — with drill-downs and KPI tracking.</p>
+          <div class="proj-tags">
+            <span class="tag">Tableau</span>
+            <span class="tag">Dashboards</span>
+            <span class="tag">KPIs</span>
+          </div>
+          <a href="#" class="proj-link">
+            View project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <div class="proj-card">
+          <span class="proj-badge badge-navy">IBM · 2024</span>
+          <h3>Financial KPI Dashboard</h3>
+          <p>An Excel command-centre pulling revenue, growth and margin KPIs into one view — PivotTables, dynamic charts and conditional formatting.</p>
+          <div class="proj-tags">
+            <span class="tag">Excel</span>
+            <span class="tag">PivotTables</span>
+            <span class="tag">Reporting</span>
+          </div>
+          <a href="#" class="proj-link">
+            View project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <div class="proj-card">
+          <span class="proj-badge badge-green">Skillshop · 2024</span>
+          <h3>Traffic &amp; Funnel Analysis</h3>
+          <p>A GA4 audit of a learning site's acquisition and conversion funnel — where visitors drop off and what content drives sign-ups.</p>
+          <div class="proj-tags">
+            <span class="tag">GA4</span>
+            <span class="tag">Funnels</span>
+            <span class="tag">Marketing</span>
+          </div>
+          <a href="#" class="proj-link">
+            View project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <div class="proj-card">
+          <span class="proj-badge badge-navy">RITx · 2024</span>
+          <h3>Problem-Framing Case Study</h3>
+          <p>A structured root-cause analysis: breaking an ambiguous business question into a decision tree, testing assumptions and recommending an action.</p>
+          <div class="proj-tags">
+            <span class="tag">Analysis</span>
+            <span class="tag">Root-cause</span>
+            <span class="tag">Strategy</span>
+          </div>
+          <a href="#" class="proj-link">
+            View project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <p class="section-label light">Get in touch</p>
+        <h2>Let's work together</h2>
+        <p>Whether it's an internship, a data project, or just a conversation about analytics — I'd love to hear from you.</p>
+        <div class="contact-cards">
+          <a class="ccard" href="mailto:aaeeshaparker24@gmail.com">
+            <span class="ccard-k">Email</span>
+            <span class="ccard-v">aaeeshaparker24@gmail.com</span>
+          </a>
+          <a class="ccard" href="tel:+919356121119">
+            <span class="ccard-k">Phone</span>
+            <span class="ccard-v">+91 93561 21119</span>
+          </a>
+          <div class="ccard">
+            <span class="ccard-k">Location</span>
+            <span class="ccard-v" style="white-space:nowrap">Pune, Maharashtra</span>
+          </div>
+          <a class="ccard" href="https://www.linkedin.com/in/aaeesha-parker-216149288" target="_blank" rel="noopener">
+            <span class="ccard-k">LinkedIn</span>
+            <span class="ccard-v" style="display:flex;align-items:center;gap:6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              Aaeesha Parker
+            </span>
+          </a>
+        </div>
+        <a href="mailto:aaeeshaparker24@gmail.com" class="btn btn-primary">
+          Say hello
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ FOOTER -->
+  <footer>
+    <span>Aaeesha Parker</span> &nbsp;·&nbsp; AI Data Engineer &amp; Business Analyst &nbsp;·&nbsp; 2026
+  </footer>
+
+</body>
+</html>
